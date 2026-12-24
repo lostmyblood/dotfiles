@@ -1,0 +1,49 @@
+general {
+    colors = true
+    interval = 1
+    output_format = "i3bar"
+}
+
+order += "tztime time"
+order += "wireless _first_"
+order += "cpu_usage"
+order += "memory"
+order += "tztime date"
+
+wireless _first_ {
+    format_up = "%essid"
+    format_down = "offline"
+    separator = false
+    separator_block_width = 10
+}
+
+cpu_usage {
+    format = "%usage"
+    separator = false
+    separator_block_width = 10
+}
+
+memory {
+    min_width = "1023.9 MiB"
+    align = "right"
+    format = "%used"
+    memory_used_method = "memavailable"
+    threshold_degraded = "1G"
+    format_degraded = "%used"
+    separator = false
+    separator_block_width = 10
+}
+
+tztime date {
+    format = "%Y-%m-%d"
+    separator = false
+    separator_block_width = 10
+}
+
+tztime time {
+    format = "%I:%M %p"
+    min_width = 603
+    align = "left"
+    separator = false
+    separator_block_width = 10
+}
